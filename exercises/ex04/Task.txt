@@ -1,0 +1,7 @@
+Exercise 4: Web Routes & Dependency Injection (FastAPI)
+
+    Objective: Expose your database operations to the web using HTTP requests and cleanly manage database connection lifecycles.
+
+    The Task: Create a basic FastAPI app instance. Write a single POST route at /tasks that accepts a Pydantic payload, opens a database session using FastAPI's Depends injection system, saves the item to your SQLite database, closes the session automatically, and returns an HTTP 201 Created status code.
+
+    Verification: Boot the server using uvicorn, navigate to [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs), and successfully submit a task through the automatically generated interactive browser UI interface.

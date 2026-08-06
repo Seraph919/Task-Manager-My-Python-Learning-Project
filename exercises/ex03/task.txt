@@ -1,0 +1,10 @@
+Exercise 3: Relational Integrity (Foreign Keys)
+
+  Objective: Connect two separate database tables cleanly so data cannot become corrupted.
+
+  The Task: Expand your database script. Create a User table model.
+  Modify your Task table model to include a column called user_id, which acts as a Foreign Key pointing back to the user's ID.
+  Add logic that creates a user, creates a task assigned to that user, and uses SQLAlchemy relationships to fetch a user and print only their specific tasks.
+
+  Verification: Try to insert a task with a user_id of 999 (a user that doesn't exist).
+  The database engine should reject this and throw a foreign key integrity constraint error.

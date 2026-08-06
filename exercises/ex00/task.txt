@@ -1,0 +1,9 @@
+Exercise 0: Secure Bootstrapping (Environment & Config)
+
+    Objective: Learn how a professional app reads configurations from the host operating system without leaking secrets.
+
+    The Task: Inside your virtual environment, install pydantic-settings.
+    Write a short standalone Python script (test_config.py) that uses Pydantic to read an environment variable named DATABASE_URL from your local .env file.
+
+    Verification: Change the database string inside .env, run your script, 
+    and verify that your script prints out the new string instantly without changing a single line of your Python code.

@@ -1,0 +1,9 @@
+Exercise 1: Data Parsing & Type Enforcement (Pydantic)
+
+    Objective: Understand how incoming internet data is checked for safety and correct data types before hitting your backend logic.
+
+    The Task: Create a Pydantic schema model called TaskCreate. It must enforce that a title is a string between 3 and 50 characters,
+    and priority must be an integer between 1 and 3. Write a small script that passes a dictionary to this schema.
+
+    Verification: Intentionally pass an empty string or a priority of 5 to your schema. The script should catch this,
+    throw a clear validation error, and refuse to crash the main script thread.

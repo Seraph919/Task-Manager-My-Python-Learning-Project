@@ -1,0 +1,7 @@
+Exercise 5: Dynamic Rendering & Layouts (Jinja2 + Tailwind)
+
+    Objective: Pass backend database data rows into HTML files and layout lists dynamically using server-side loop mechanics.
+
+    The Task: Create a basic HTML boilerplate file that loads the Tailwind CDN script line. Write a FastAPI GET route that pulls all tasks from your database and uses Jinja2's templates.TemplateResponse to render them into that HTML file. Inside the HTML file, write a Jinja2 {% for task in tasks %} loop to create a visual styled list card container for each item.
+
+    Verification: Open your app's main page route in a standard web browser and see your database items rendered directly as styled HTML cards with Tailwind utility colors showing their status!

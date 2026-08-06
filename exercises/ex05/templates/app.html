@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>python app</title>
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    </head>
+    <body class="text-white bg-black">
+        <!-- <h1 clas="text-6xl"> 4 </h1> -->
+        <table class="table-auto bg-white text-black">
+            <thead class="bg-blue-600 text-white px-6 py-4 w-full text-left border-collapse"">    
+                <tr class="text-xl font-semibold ">      
+                    <th class="px-6 py-3"">ID</th>
+                    <th class="px-6 py-3"">Title</th>
+                    <th class="px-6 py-3"">is_completed</th>
+                </tr>
+            </thead>
+        {% for task in tasks %}
+            <tbody class="hover:bg-gray-50 transition">
+                <tr class="border-b hover:bg-gray-50 transition">
+                    <td class="px-6 py-3"">{{task.id}}</td>
+                    <td class="px-6 py-3"">{{task.title}}</td>
+                    <td class="px-6 py-3"">{{task.is_completed}}</td>
+                </tr>
+            </tbody>
+        {% endfor %}
+    </body>
+</html>

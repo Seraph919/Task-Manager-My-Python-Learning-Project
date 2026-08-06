@@ -1,0 +1,234 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../style/output.css" />
+    <title>Task manager</title>
+  </head>
+  <body class="bg-black text-white m-15">
+    <div class="fixed inset-0 -z-10 bg-[url('../assets/grid-bg.webp')] bg-cover bg-center opacity-10  pointer-events-none">
+    </div>
+    <nav class="hidden lg:flex bg-sidebar fixed w-25 top-22 h-auto flex-col items-center justify-center gap-8 py-6 rounded-3xl">
+      <a href="/" class="block">
+        <img src="../assets/logo.png" width="100" class="w-20" />
+      </a>
+      <a href="/add_task" class="p-2 rounded-2xl hover:bg-brand/15 transition">
+        <img src="../assets/new.png" width="100" class="w-20" />
+      </a>
+      <a href="/register" class="p-2 rounded-2xl hover:bg-brand/15 transition">
+        <img src="../assets/account.png" width="100" class="w-20" />
+      </a>
+    </nav>
+    <!-- topbar -->
+
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-transparent rounded-lg lg:ml-0">
+      <div class="w-full sm:w-auto sm:flex-1 lg:ml-38">
+        <form action="/" method="get" class="content-center">
+          <img src="../assets/search.png" width="30" class="inline lg:w-12.2" />
+          <input
+            type="text"
+            name="q"
+            value="{{ filters['q'] }}"
+            placeholder="Search for a project or a text"
+            class="focus:outline-none bg-sidebar rounded-4xl py-2 px-3 text-sm w-[80%] sm:w-auto lg:pl-4 lg:pr-80 leading-none h-10 lg:h-12"
+          />
+        </form>
+      </div>
+      <div class=" inline-flex mr-0 items-center gap-2">
+        <div class="py-2 sm:py-5 inline-flex">
+          <a href="#"> <img src="../assets/ring.png" width="50" class="lg:w-12.2" /> </a>
+          <a href="#"> <img src="../assets/mail.png" width="50" class="lg:w-12.2" /> </a>
+        </div>
+        <a href="#">
+          <img src="../assets/icon.png" width="50" class="rounded-full lg:w-25" />
+        </a>
+        <div class="mt-2 ml-3 text-sm lg:text-base">
+          Hello!<br />
+          <span class="font-bold">{{ user.username }}</span>
+          <form action="/logout" method="post" class="mt-1">
+            <button class="text-xs text-white/50 hover:text-brand cursor-pointer">Logout</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <!--  main content content -->
+    <div class="px-4 lg:px-0 lg:ml-40 mt-5 font-sans">
+      <!-- title and filter -->
+      <div class="flex flex-col md:flex-row md:justify-between gap-4">
+        <div>
+          <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold">Tasks Dashboard</h1>
+          <p class="mt-4 opacity-80 text-base lg:text-xl">
+            Track and manage your tasks at one place
+          </p>
+        </div>
+
+        <div class="hidden md:flex gap-4 md:space-x-10 pt-0 pb-0 text-sm font-bold lg:text-xl">
+
+        </div>
+      </div>
+
+      <!-- filter bar -->
+      <form action="/" method="get" class="flex flex-wrap items-center gap-2 my-4">
+        <input type="hidden" name="q" value="{{ filters['q'] }}" />
+        <select name="status" class="bg-sidebar rounded-4xl px-4 py-2 text-sm text-white focus:outline-none">
+          <option value="">All statuses</option>
+          <option value="Not Done" {% if filters['status'] == 'Not Done' %}selected{% endif %}>Not Done</option>
+          <option value="Done" {% if filters['status'] == 'Done' %}selected{% endif %}>Done</option>
+        </select>
+        <select name="priority" class="bg-sidebar rounded-4xl px-4 py-2 text-sm text-white focus:outline-none">
+          <option value="">All priorities</option>
+          {% for p in ['low', 'medium', 'high', 'urgent'] %}
+          <option value="{{ p }}" {% if filters['priority'] == p %}selected{% endif %}>{{ p | capitalize }}</option>
+          {% endfor %}
+        </select>
+        <select name="category" class="bg-sidebar rounded-4xl px-4 py-2 text-sm text-white focus:outline-none">
+          <option value="">All categories</option>
+          {% for c in categories %}
+          <option value="{{ c }}" {% if filters['category'] == c %}selected{% endif %}>{{ c }}</option>
+          {% endfor %}
+        </select>
+        <select name="project_id" class="bg-sidebar rounded-4xl px-4 py-2 text-sm text-white focus:outline-none">
+          <option value="">All projects</option>
+          {% for p in projects %}
+          <option value="{{ p['id'] }}" {% if filters['project_id'] == p['id'] %}selected{% endif %}>{{ p['name'] }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit" class="bg-brand rounded-4xl px-6 py-2 text-sm font-bold text-black cursor-pointer">Filter</button>
+        <a href="/" class="text-sm text-white/50 hover:text-brand">Clear</a>
+      </form>
+
+      <!-- stats and table -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-5 gap-4 lg:h-155 lg:gap-2 rounded-lg my-5">
+        <!-- stats -->
+        <div class="lg:col-span-5 lg:row-span-5">
+          <div class="grid grid-cols-2 grid-rows-2 gap-3 sm:gap-4 h-full">
+            <!-- total tasks -->
+            <div class="rounded-2xl lg:rounded-3xl bg-sidebar border border-white/10 p-3 sm:p-6 flex flex-col justify-between hover:border-brand transition">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs sm:text-sm text-white/60">Total tasks</h3>
+                <span class="p-1.5 rounded-lg bg-brand/10 text-brand">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </span>
+              </div>
+              <div>
+                <span class="text-2xl sm:text-3xl lg:text-5xl font-bold text-brand block">{{ stats["total"] }}</span>
+                <span class="text-[10px] sm:text-xs text-white/60 ">{{ stats["open"] }} still open</span>
+              </div>
+            </div>
+            <!-- completed -->
+            <div class="rounded-2xl lg:rounded-3xl bg-sidebar border border-white/10 p-3 sm:p-6 flex flex-col justify-between hover:border-brand transition">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs sm:text-sm text-white/60">Completed</h3>
+                <span class="p-1.5 rounded-lg bg-green-400/10 text-green-400">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                </span>
+              </div>
+              <div>
+                <span class="text-2xl sm:text-3xl lg:text-5xl font-bold text-green-400 block">{{ stats["done"] }}</span>
+                <span class="text-[10px] sm:text-xs text-white/60">tasks finished</span>
+              </div>
+            </div>
+            <!-- open tasks -->
+            <div class="rounded-2xl lg:rounded-3xl bg-sidebar border border-white/10 p-3 sm:p-6 flex flex-col justify-between hover:border-brand transition">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs sm:text-sm text-white/60">Open tasks</h3>
+                <span class="p-1.5 rounded-lg bg-amber-400/10 text-amber-400">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                </span>
+              </div>
+              <div>
+                <span class="text-2xl sm:text-3xl lg:text-5xl font-bold text-amber-400 block">{{ stats["open"] }}</span>
+                <span class="text-[10px] sm:text-xs text-white/60">in progress</span>
+              </div>
+            </div>
+            <!-- overdue -->
+            <div class="rounded-2xl lg:rounded-3xl bg-sidebar border border-white/10 p-3 sm:p-6 flex flex-col justify-between hover:border-brand transition">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs sm:text-sm text-white/60">Overdue</h3>
+                <span class="p-1.5 rounded-lg bg-red-400/10 text-red-400">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                </span>
+              </div>
+              <div>
+                <span class="text-2xl sm:text-3xl lg:text-5xl font-bold {% if stats["overdue"] %}text-red-400{% else %}text-green-400{% endif %} block">{{ stats["overdue"] }}</span>
+                <span class="text-[10px] sm:text-xs text-white/60">past deadline</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- table -->
+        <div class="lg:col-span-7 lg:row-span-5 rounded-lg bg-sidebar flex flex-col overflow-hidden">
+          <!-- table header-->
+          <div class="sm:text-sm p-3 font-bold bg-brand text-black">
+            <div class="grid grid-cols-6 md:grid-cols-12 gap-4 px-1 sm:px-3">
+              <div class="text-xl col-span-3 md:col-span-4">Title</div>
+              <div class="hidden text-xl  md:block md:col-span-3">Date</div>
+              <div class="hidden text-xl md:block md:col-span-3">Deadline</div>
+              <div class="col-span-3 text-xl md:col-span-2 text-right md:text-left">Status</div>
+            </div>
+          </div>
+
+          <!-- table rows -->
+          <div class="flex-1 sm:text-sm px-1 sm:px-3 pt-2 overflow-y-auto">
+            <!-- table row 1 -->
+            {% for task in tasks[:8] %}
+                <details class="group border-b border-[#212121] py-1">
+                  <summary class="list-none cursor-pointer">
+                    <div class="grid grid-cols-6 text-[15px] md:grid-cols-12 gap-4 py-4">
+                      <div class="col-span-3 md:col-span-4 flex items-center gap-2">
+                        <span class="truncate group-hover:text-brand">{{ task["title"] }}</span>
+                        <a href="/tasks/{{ task['id'] }}/edit" class="text-xs text-white/50 hover:text-brand shrink-0">Edit</a>
+                        <form action="/tasks/{{ task['id'] }}/delete" method="post" class="shrink-0">
+                          <button class="text-xs text-red-400 hover:text-red-300 cursor-pointer">Del</button>
+                        </form>
+                      </div>
+                      <div class="hidden md:block md:col-span-3">{{ task["created_at"] }}</div>
+                      <div class="hidden md:block md:col-span-3">{{ task["deadline"] or "No deadline" }}</div>
+                      <div class="col-span-3 md:col-span-2 text-right md:text-left">
+                        {% if task["status"] == "Done" %}
+                          <span class="text-green-400 inline-block"></span>
+                          <form action="/tasks/{{ task["id"] }}/complete" method="post">
+                            <button class="text-brand inline-block hover:underline cursor-pointer" type="submit">Done</button>
+                          </form>
+                        {% else %}
+                          <form action="/tasks/{{ task["id"] }}/complete" method="post">
+                            <button class="text-green-400 hover:underline hover:text-white cursor-pointer" type="submit">Mark done</button>
+                          </form>
+                        {% endif %}
+                      </div>
+                    </div>
+                  </summary>
+                  <div class="px-1 sm:px-3 pb-4">
+                    <h3 class="text-xs text-white/50 uppercase mb-1">Description</h3>
+                    <p class="text-white/90 text-base whitespace-pre-wrap wrap-break-word">
+                      {{ task["description"] or "No description provided." }}
+                    </p>
+                  </div>
+                </details>
+            {% else %}
+              <p class="py-8 text-center text-white/60">No tasks yet. Create your first one.</p>
+            {% endfor %}
+          </div>
+
+          <!-- footer -->
+          <a href="/add_task" class="flex flex-col items-center justify-center py-4 hover:bg-black/20 transition">
+            <span class="text-brand font-semibold text-sm mb-1">Create task</span>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="text-brand"
+            >
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

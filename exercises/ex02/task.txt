@@ -1,0 +1,37 @@
+Exercise 2: Single-Table CRUD (SQLAlchemy & SQLite)
+
+    Objective: Communicate directly with a local database file using Python objects instead of raw SQL queries.
+
+    The Task: Write a small script that sets up a SQLite engine, defines a single database table model
+    called Task (with columns: id, title, and is_completed), and forces SQLAlchemy to generate the local .db file.
+    Write the logic to insert two tasks into it, and then query the database to print them out.
+
+    Verification: Run the script, check your directory tree for a new .db file, and confirm your terminal displays the exact tasks you saved.
+
+
+notes:
+    to use SQLAlchemy youll have to install it ofc, import create_engine, Metadata, Table, Column, Integer, String, insert from it
+    create_engine is a funtion that u can create a database and control it.
+    Metadata is a class that u can make an object from it to pass to the Tables
+    insert is an object used to insert data into the database like insert("table_name").values(variable1="value1", variable2="value2")..
+
+    steps:
+        create engine ..  select dbtype, give paramiters..  example:  engine = create_engine('sqlite:///dbname.db', echo=True)
+        make a meta object using Metadata()
+        u create a table by making a variale and use the Table class to make it and use Column class to make columns in that table
+        example:
+            users = Table(
+                __table_name__ = ... ,
+                Metadata object, <------------------------------ required, get it with Metadata()
+                Column("id", Integer, primary_key=True),
+                Column("username", String, nullable=False),
+                ...
+            )
+        commit changes with  meta.create_all(engine) <---------- give it the engine that was recieved via create_engine()
+
+        make a connection with the engine .. ie.. connection = engine.connect()
+
+        u can user insert funtion to get the sql code to execute it without needing to use sqlsyntax
+        example:
+            tablename.insert().values(value="ssss") --> INSERT INTO users (value) VALUES (?)
+l

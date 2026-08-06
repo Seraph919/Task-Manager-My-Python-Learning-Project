@@ -1,0 +1,8 @@
+uvicorn
+fastapi
+pydantic
+pydantic-settings
+sqlalchemy
+jinja2
+python-multipart
+itsdangerous

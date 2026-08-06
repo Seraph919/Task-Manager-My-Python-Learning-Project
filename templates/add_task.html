@@ -1,0 +1,138 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/style/output.css" />
+    <title>Add Task</title>
+  </head>
+  <body class="bg-black text-white m-15">
+    <div class="fixed inset-0 -z-10 bg-[url('../assets/grid-bg.webp')] bg-cover bg-center opacity-10  pointer-events-none">
+    </div>
+    
+    <!-- Sidebar -->
+    <nav class="hidden lg:flex fixed w-25 top-22 h-auto flex-col items-center justify-center gap-8 py-6 bg-sidebar rounded-4xl">
+      <a href="/" class="block">
+        <img src="/assets/logo.png" width="100" class="w-20" />
+      </a>
+      <a href="/add_task" class="p-2 rounded-2xl hover:bg-brand/15 transition">
+        <img src="/assets/new.png" width="100" class="w-20" />
+      </a>
+      <a href="/register" class="p-2 rounded-2xl hover:bg-brand/15 transition">
+        <img src="/assets/account.png" width="100" class="w-20" />
+      </a>
+    </nav>
+    
+    <!-- Topbar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-transparent rounded-lg lg:ml-0">
+      <div class="w-full sm:w-auto sm:flex-1 lg:ml-38">
+        <div class="flex flex-col md:flex-row md:justify-between gap-4">
+        </div>
+      </div>
+      <div class="inline-flex mr-0 items-center gap-2">
+        <div class="py-2 sm:py-5 inline-flex">
+          <a href="#">
+            <img src="/assets/ring.png" width="50" class="lg:w-12.2" />
+          </a>
+          <a href="#">
+            <img src="/assets/mail.png" width="50" class="lg:w-12.2" />
+          </a>
+        </div>
+        <a href="#">
+          <img src="/assets/icon.png" width="50" class="rounded-full lg:w-25" />
+        </a>
+        <div class="mt-2 ml-3 text-sm lg:text-base">
+          Hello!<br />
+          <span class="font-bold">{{user["username"]}}</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Main Content Container -->
+    <!-- Added flex column and centering properties -->
+    <div class="px-4 lg:px-0 lg:ml-40 mt-10 font-sans flex flex-col justify-center items-center min-h-[75vh] pb-10">
+      
+      <!-- Task Form -->
+      <form action="{{ '/tasks/' ~ task['id'] ~ '/edit' if task else '/add_task' }}" method="POST" class="w-full max-w-3xl flex flex-col gap-y-4 text-black">
+        
+        <!-- Header -->
+        <div class="text-white text-center text-5xl mb-2 font-bold">{{ "Edit Task" if task else "Create a New Task" }}</div>
+        <div class="text-white text-center text-xl mb-6">{{ "Update the task details" if task else "Enter your task details" }}</div>
+
+        <!-- Row 1: Title & Status -->
+        <div class="flex flex-col sm:flex-row gap-4 w-full">
+            <div class="w-full sm:w-1/2 flex flex-col">
+                <label class="font-bold text-white px-2 text-xl mb-1">Task Title</label>
+                <input type="text" name="title" placeholder="e.g., Weekly Audit Report" required value="{{ task['title'] if task else '' }}" class="w-full drop-shadow drop-shadow-brand bg-amber-50 placeholder:text-gray-800 p-3 text-xl rounded-2xl">
+            </div>
+            <div class="w-full sm:w-1/2 flex flex-col">
+                <label class="font-bold text-white px-2 text-xl mb-1">Status</label>
+                <select name="status" class="w-full drop-shadow drop-shadow-brand bg-amber-50 p-3 text-xl rounded-2xl">
+                    <option value="Not Done" {% if not task or task['status'] == 'Not Done' %}selected{% endif %}>Not Done</option>
+                    <option value="Done" {% if task and task['status'] == 'Done' %}selected{% endif %}>Done</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Row 2: Due Date & Priority -->
+        <div class="flex flex-col sm:flex-row gap-4 w-full">
+            <div class="w-full sm:w-1/2 flex flex-col">
+                <label class="font-bold text-white px-2 text-xl mb-1">Due Date</label>
+                <input type="datetime-local" name="due_date" value="{{ task['deadline'] | replace(' ', 'T') if task and task['deadline'] else '' }}" class="w-full bg-amber-50 drop-shadow drop-shadow-brand p-3 text-xl rounded-2xl">
+            </div>
+            <div class="w-full sm:w-1/2 flex flex-col">
+                <label class="font-bold text-white px-2 text-xl mb-1">Priority</label>
+                <select name="priority" class="w-full bg-amber-50 p-3 text-xl drop-shadow drop-shadow-brand rounded-2xl">
+                    <option value="low" {% if task and task['priority'] == 'low' %}selected{% endif %}>Low</option>
+                    <option value="medium" {% if not task or task['priority'] == 'medium' %}selected{% endif %}>Medium</option>
+                    <option value="high" {% if task and task['priority'] == 'high' %}selected{% endif %}>High</option>
+                    <option value="urgent" {% if task and task['priority'] == 'urgent' %}selected{% endif %}>Urgent</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Row 3: Description -->
+        <div class="w-full flex flex-col">
+            <label class="text-white font-bold px-2 text-xl mb-1">Task Description</label>
+            <!-- Note: Expanded padding slightly to look better as a longer input -->
+            <input type="text" name="description" placeholder="Add detailed notes or requirements..." value="{{ task['description'] if task else '' }}" class="w-full bg-amber-50 p-4 drop-shadow drop-shadow-brand text-xl rounded-2xl placeholder:text-gray-700">
+        </div>
+
+        <!-- Row 4: Category & Project -->
+        <div class="flex flex-col sm:flex-row gap-4 w-full mb-4">
+            <div class="w-full sm:w-1/2 flex flex-col">
+                <label class="font-bold text-white px-2 text-xl mb-1">Category</label>
+                <input type="text" name="category" placeholder="e.g., Work" value="{{ task['category'] if task and task['category'] else '' }}" class="w-full bg-amber-50 p-3 drop-shadow drop-shadow-brand text-xl rounded-2xl placeholder:text-gray-700">
+            </div>
+            <div class="w-full sm:w-1/2 flex flex-col">
+                <label class="font-bold text-white px-2 text-xl mb-1">Project</label>
+                <select name="project_id" class="w-full bg-amber-50 p-3 text-xl drop-shadow drop-shadow-brand rounded-2xl">
+                    <option value="">No project</option>
+                    {% for p in projects %}
+                    <option value="{{ p['id'] }}" {% if task and task['project_id'] == p['id'] %}selected{% endif %}>{{ p['name'] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="w-full bg-yellow-400 text-black font-bold p-4 text-xl rounded-2xl hover:bg-yellow-300 transition cursor-pointer">
+          {{ "Save Changes" if task else "Create Task +" }}
+        </button>
+
+      </form>
+
+      <!-- New Project Quick-Add -->
+      <!-- Added a top border and grouped it under the main form visually -->
+      <form action="/projects" method="post" class="w-full max-w-3xl flex flex-col gap-y-2 mt-10 text-black border-t border-gray-700 pt-8">
+        <label class="text-white/60 text-base font-bold px-2 mb-1">New Project Quick-Add</label>
+        <div class="flex flex-col sm:flex-row gap-4 w-full">
+            <input type="text" name="name" placeholder="Project name" required class="flex-grow bg-amber-50 p-3 drop-shadow drop-shadow-brand text-xl rounded-2xl placeholder:text-gray-700">
+            <button type="submit" class="w-full sm:w-auto bg-yellow-400 text-black font-bold px-8 py-3 text-xl rounded-2xl hover:bg-yellow-300 transition cursor-pointer whitespace-nowrap">
+                Add Project
+            </button>
+        </div>
+      </form>
+
+    </div>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../style/output.css" />
+    <title>Login</title>
+  </head>
+  <body class="bg-black text-white m-15">
+    <div class="fixed inset-0 -z-10 bg-[url('../assets/grid-bg.webp')] bg-cover bg-center opacity-10 pointer-events-none">
+    </div>
+
+    <!-- Main Content -->
+    <div class="px-4 lg:px-0 mt-5 font-sans flex flex-col justify-center items-center min-h-[70vh] gap-y-8">
+
+      <div class="flex flex-col items-center">
+        <img src="../assets/logo.png" width="120" class="mb-4" />
+        <div class="text-white text-center text-5xl font-bold">Task Planner</div>
+      </div>
+
+      <!-- Login Form -->
+      <form action="/login" method="POST" class="w-full max-w-xl flex flex-col gap-y-3 text-black">
+        <div class="text-white text-center text-3xl mb-2 font-bold">Login</div>
+        <div class="text-white text-center text-xl mb-2">Welcome back</div>
+
+        <label class="font-bold text-white px-2 text-xl">Email Address</label>
+        <input type="email" name="email" placeholder="e.g., seraph@example.com" required class="w-full bg-amber-50 drop-shadow drop-shadow-brand p-3 text-xl rounded-2xl placeholder:text-gray-800 mb-2">
+
+        <label class="text-white font-bold px-2 text-xl">Password</label>
+        <input type="password" name="password" placeholder="••••••••" required class="w-full bg-amber-50 p-3 drop-shadow drop-shadow-brand text-xl rounded-2xl placeholder:text-gray-700 mb-2">
+
+        {% if mode == "login" and error %}
+        <div class="text-red-400 text-center text-lg font-bold">{{ error }}</div>
+        {% endif %}
+
+        <button type="submit" class="w-full bg-yellow-400 text-black font-bold p-3 text-xl rounded-2xl hover:bg-yellow-300 transition cursor-pointer">
+          Login
+        </button>
+      </form>
+
+      <!-- Register link -->
+      <a href="/register" class="bg-transparent text-white/70 border border-white/30 text-sm font-semibold px-5 py-2 rounded-2xl hover:bg-white/10 hover:text-white transition cursor-pointer">
+        Register a new account
+      </a>
+
+    </div>
+  </body>
+</html>
